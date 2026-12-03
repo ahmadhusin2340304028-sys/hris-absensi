@@ -1,0 +1,173 @@
+@import "bootstrap/scss/functions";
+
+// ---- Token desain (selaras dengan halaman login) ----
+$font-family-sans-serif: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+$primary: #0e5a4b;
+$secondary: #5b6b66;
+$success: #1f7a4d;
+$warning: #b7791f;
+$danger: #b3261e;
+$info: #1f6f99;
+$body-bg: #eef3f1;
+$body-color: #15221e;
+$border-color: #d3ddd9;
+$border-radius: .5rem;
+$border-radius-lg: .75rem;
+$enable-shadows: false;
+$headings-font-weight: 600;
+$btn-font-weight: 500;
+$form-label-font-weight: 500;
+$card-border-radius: $border-radius-lg;
+$card-border-color: $border-color;
+$card-cap-bg: transparent;
+$modal-content-border-radius: $border-radius-lg;
+$table-border-color: $border-color;
+$table-cell-padding-y: .8rem;
+$table-th-font-weight: 500;
+$input-btn-focus-color-opacity: .2;
+$link-color: $primary;
+
+@import "bootstrap/scss/bootstrap";
+
+:root {
+    --ink: #15221e;
+    --muted: #5b6b66;
+    --line: #d3ddd9;
+    --mist: #eef3f1;
+    --brand: #0e5a4b;
+    --brand-dark: #0b3f35;
+    --sidebar-w: 268px;
+}
+
+.text-muted-ink { color: var(--muted); }
+.tnum { font-variant-numeric: tabular-nums; }
+
+// ---- Kerangka aplikasi ----
+.app-shell { min-height: 100vh; }
+.app-main { min-width: 0; display: flex; flex-direction: column; min-height: 100vh; }
+.app-content { padding: 1.5rem; width: 100%; max-width: 1320px; }
+
+.topbar {
+    position: sticky;
+    top: 0;
+    z-index: 1020;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    padding: 0 1.25rem;
+    background: #fff;
+    border-bottom: 1px solid var(--line);
+}
+
+// ---- Sidebar ----
+.sidebar {
+    --bs-offcanvas-width: var(--sidebar-w);
+    --bs-offcanvas-bg: var(--brand-dark);
+    --bs-offcanvas-color: #d7e8e3;
+}
+.sidebar-inner {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    overflow-y: auto;
+    background: var(--brand-dark);
+    color: #d7e8e3;
+}
+.sidebar-brand {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 60px;
+    padding: 0 1.25rem;
+    font-weight: 600;
+    font-size: 1.05rem;
+    color: #fff;
+    flex-shrink: 0;
+}
+.sidebar-group-title {
+    padding: 1rem 1.25rem .35rem;
+    font-size: .8rem;
+    font-weight: 500;
+    color: #8fb3a9;
+}
+.sidebar .nav-link {
+    display: flex;
+    align-items: center;
+    gap: .7rem;
+    margin: .1rem .75rem;
+    padding: .55rem 1rem;
+    border-radius: .5rem;
+    font-size: .92rem;
+    color: #c9dfd9;
+
+    &:hover { background: rgba(255, 255, 255, .07); color: #fff; }
+    &.active { background: rgba(255, 255, 255, .14); color: #fff; font-weight: 500; }
+    &.disabled { color: #7fa398; pointer-events: none; }
+    .bi { font-size: 1.05rem; }
+}
+.sidebar .soon {
+    margin-left: auto;
+    padding: .05rem .5rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, .1);
+    font-size: .7rem;
+}
+
+@include media-breakpoint-up(lg) {
+    .sidebar {
+        position: fixed !important;
+        inset: 0 auto 0 0;
+        width: var(--sidebar-w);
+    }
+    .app-main { margin-left: var(--sidebar-w); }
+}
+
+// ---- Komponen ----
+.stat-card {
+    --tone: var(--brand);
+    --tone-bg: #dcebe7;
+
+    &.tone-amber { --tone: #8a5a00; --tone-bg: #fbefd0; }
+    &.tone-red { --tone: #a32622; --tone-bg: #f9dedc; }
+    &.tone-blue { --tone: #1f5f8b; --tone-bg: #dcebf6; }
+    &.tone-grey { --tone: #4a5753; --tone-bg: #e4e9e7; }
+}
+.stat-icon {
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: .6rem;
+    background: var(--tone-bg);
+    color: var(--tone);
+    font-size: 1.15rem;
+    flex-shrink: 0;
+}
+.stat-value { font-size: 1.75rem; font-weight: 600; line-height: 1.1; font-variant-numeric: tabular-nums; }
+
+.table thead th { background: #f6f9f8; color: var(--muted); font-size: .85rem; white-space: nowrap; }
+.table > :not(caption) > * > * { vertical-align: middle; }
+
+[data-live-region] { transition: opacity .15s; }
+[data-live-region].is-loading { opacity: .55; pointer-events: none; }
+
+.empty-state { padding: 2.5rem 1rem; text-align: center; color: var(--muted); }
+.empty-state .bi { font-size: 1.75rem; display: block; margin-bottom: .5rem; }
+
+.notif-dot {
+    position: absolute;
+    top: .15rem;
+    right: .1rem;
+    min-width: 1.1rem;
+    padding: 0 .3rem;
+    border-radius: 999px;
+    background: $danger;
+    color: #fff;
+    font-size: .68rem;
+    line-height: 1.1rem;
+    text-align: center;
+}
+.notif-menu { width: 340px; max-width: calc(100vw - 2rem); }
+.notif-item { white-space: normal; }
